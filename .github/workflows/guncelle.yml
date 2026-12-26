@@ -1,0 +1,44 @@
+name: Analizi güncelle
+
+on:
+  schedule: # Türkiye saatiyle yaklaşık 12.17, 17.17 ve 21.17
+    - cron: '17 9,14,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: guncelle
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: XYS'den yeni denemeleri al
+        run: node guncelle.mjs
+        env:
+          XYS_KULLANICI: ${{ secrets.XYS_KULLANICI }}
+          XYS_SIFRE: ${{ secrets.XYS_SIFRE }}
+      - name: Veriyi kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/veri.json
+          git diff --cached --quiet || { git commit -m "Veri güncellendi" && git push; }
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: yayin
+        uses: actions/deploy-pages@v5

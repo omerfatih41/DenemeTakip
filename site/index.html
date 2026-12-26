@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deneme konu takibi</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;700&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1217);--ink:light-dark(#2a1a21,#fbeaf0);--soft:light-dark(#6d4f5b,#d0a9b7);--form:light-dark(#fbdde5,#3a202b);--line:light-dark(#eba9bb,#6f3f50);--red:light-dark(#c8103e,#ff6d8d);--lead:light-dark(#33303a,#f3e6eb);--on:light-dark(#fff,#1d1217)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;padding-bottom:88px;background:var(--bg);color:var(--ink);font:16px/1.5 'Sofia Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Sofia Sans Condensed','Sofia Sans',sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:20px}
+p{margin:0;max-width:68ch}
+.band{padding:clamp(24px,4vw,48px) max(16px,calc((100% - 1180px)/2))}
+.form{background:var(--form)}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px max(16px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav a{flex:none;padding:10px 14px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:600;border-radius:22px}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+[hidden]{display:none!important}
+.stack2>*+*{margin-top:16px}.muted{color:var(--soft)}.small{font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:18px;margin-top:26px}
+.figs b{display:block;font:700 38px/1 'Sofia Sans Condensed',sans-serif;font-variant-numeric:tabular-nums}
+.optik{margin-top:26px;overflow-x:auto;padding-bottom:6px}
+.optik>div{min-width:640px}
+.or{display:grid;grid-template-columns:66px repeat(40,minmax(0,1fr)) 62px;gap:3px;align-items:center;margin-bottom:4px;font-size:13px}
+.or i{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--line);background:var(--bg)}
+.or i.d{background:var(--lead);border-color:var(--lead)}.or i.y{background:var(--red);border-color:var(--red)}
+.or i:nth-child(10n+2):not(:nth-child(2)){margin-left:0}
+.or span:last-child{text-align:right;font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin-top:8px}.key i{display:inline-block;width:13px;height:13px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);vertical-align:-1px;margin-right:6px}.key .d{background:var(--lead);border-color:var(--lead)}.key .y{background:var(--red);border-color:var(--red)}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);padding:8px 12px;max-width:100%}
+button{cursor:pointer;font-weight:600}button.ana{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.row label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.is{list-style:none;margin:18px 0 0;padding:0}
+.is li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:16px 0;border-top:1px solid var(--line);align-items:center}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:12px;border:1.5px solid var(--red);color:var(--red);margin-right:6px}
+.tag.dol{background:var(--red);color:var(--on)}.tag.gri{border-color:var(--line);color:var(--soft)}
+.seri{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.seri span{font-size:13px;padding:1px 7px;border-radius:10px;border:1.5px solid var(--line);font-variant-numeric:tabular-nums}
+.seri .y{background:var(--red);border-color:var(--red);color:var(--on)}.seri .d{background:var(--lead);border-color:var(--lead);color:var(--on)}
+.act{display:flex;flex-wrap:wrap;gap:8px;justify-content:end}
+.bars{display:grid;gap:12px;margin-top:20px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:12px;align-items:center;font-size:15px}
+.bar div{display:flex;height:26px;border-radius:13px;overflow:hidden;border:1.5px solid var(--line);background:var(--bg)}.bar u{background:var(--lead)}.bar s{background:var(--red)}
+.scroll{overflow-x:auto;margin-top:18px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left;white-space:normal;min-width:130px}
+th{font-size:14px}td input{width:84px;text-align:right}
+.saat{font:700 64px/1 'Sofia Sans Condensed',sans-serif;font-variant-numeric:tabular-nums}
+.iki{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px}
+svg{display:block;width:100%;height:250px;margin-top:16px}svg text{fill:var(--ink);font-size:13px}
+#bildir{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:480px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:9}#bildir[hidden]{display:none}#bildir button{background:none;color:inherit;border-color:currentColor}
+details summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+@media(max-width:600px){.optik>div{min-width:0}.or{grid-template-columns:42px repeat(40,minmax(0,1fr)) 36px;gap:1px}.or i{border-width:1px}table{font-size:13px}th,td{padding:8px 6px}.is li{grid-template-columns:minmax(0,1fr)}.act{justify-content:start}.bar{grid-template-columns:84px minmax(0,1fr) 92px;font-size:13px}}
+</style></head><body>
+<nav aria-label="Bölümler" hidden><a href="#ozet">Özet</a><a href="#calisilacak">Çalışılacaklar</a><a href="#hizli-net">Hızlı net kazanma</a><a href="#matematik">Matematik ve süre</a><a href="#denemeler">Denemeler</a><a href="#konular">Konu analizi</a></nav>
+<p id="yukle" class="band">Deneme kayıtları yükleniyor…</p>
+<main id="ana" hidden>
+<section id="s-ozet">
+  <div class="band form"><h1 id="baslik"></h1><p id="altbaslik" style="margin-top:12px"></p>
+    <div class="optik" tabindex="0" role="img" aria-label="TYT matematik cevapları, deneme deneme 40 soru"><div id="optik"></div></div>
+    <div class="key"><span><i class="d"></i>doğru</span><span><i class="y"></i>yanlış</span><span><i></i>boş</span><span class="muted">TYT matematik, soldan sağa 1. sorudan 40. soruya, sağda net</span></div>
+    <div class="figs" id="figs"></div></div>
+  <div class="band"><h2>Önce bunlara çalış</h2><p class="muted small" style="margin-top:8px">Tüm denemelerde en çok yanlış yapılan konu en üstte. Kutular konunun çıktığı denemeler: tarih, doğru/yanlış/boş.</p><ul class="is" id="ilk"></ul><p style="margin-top:14px"><a href="#calisilacak" style="color:var(--red);font-weight:700">Bütün listeyi aç</a></p>
+    <p class="muted small" style="margin-top:28px"><span id="aktarim"></span> <a id="simdi" target="_blank" rel="noopener" style="color:var(--red);font-weight:700" hidden>Analizi şimdi güncelle</a></p><p class="muted small">Çalıştım işaretleri, eklediğin konular ve süreler yalnız bu cihazda saklanır.</p></div>
+</section>
+<section id="s-calisilacak" hidden><div class="band">
+  <h2>Çalışılacak konular</h2>
+  <p style="margin-top:10px">Sıra, tüm denemelerdeki toplam yanlış sayısına göre. <b>Konu eksiği:</b> çıktığı 2 denemede art arda, cevapladığın soruların en az üçte biri yanlış. <b>Ağır eksik:</b> çıktığı 3 denemede art arda en az bir yanlış. İkisi de art arda 2 iyi denemeyle kendiliğinden kapanır. Kutular konunun çıktığı denemeler: tarih, doğru/yanlış/boş.</p>
+  <div class="row" style="margin-top:18px"><label for="fders">Ders<select id="fders"><option value="">Tüm dersler</option></select></label><label for="fdurum">Etiket<select id="fdurum"><option value="">Hepsi</option><option value="agir">Ağır eksik</option><option value="eksik">Konu eksiği</option><option value="bos">Boş kalıyor</option><option value="elle">Elle eklenen</option></select></label></div>
+  <ul class="is" id="liste"></ul>
+  <h3 style="margin-top:36px">Çalışıldı, denemede sınanacak</h3><ul class="is" id="bekleyen"></ul>
+  <details style="margin-top:24px"><summary id="izlebas">İzlemede</summary><p class="muted small">Konunun son çıktığı denemede cevapların en az üçte biri yanlış. Bir kez daha olursa eksik listesine geçer.</p><ul class="is" id="izle"></ul></details>
+  <form id="ekle" style="margin-top:32px"><h3>Kendin konu ekle</h3><div class="row" style="margin-top:12px"><label for="ekders">Ders<select id="ekders"></select></label><label for="ekkonu">Konu<input id="ekkonu" required maxlength="80" autocomplete="off"></label><button class="ana">Listeye ekle</button></div></form>
+</div></section>
+<section id="s-hizli-net" hidden><div class="band">
+  <h2>Hızlı net kazanma</h2>
+  <p style="margin-top:10px">Yanlış yapılan TYT konularından, saat başına en çok net getirenler. En verimlisi en üstte, parantez içinde çalışma süresi var.</p>
+  <ul class="is" id="hizlinet"></ul>
+  <p class="muted small" id="hizliuzun" style="margin-top:20px"></p>
+  <p class="small" style="margin-top:12px">Süreler ve netler tahmindir, garanti değildir. Bu liste 25 Aralık 2026'ya kadarki denemelerle hesaplandı ve kendiliğinden güncellenmez.</p>
+  <details style="margin-top:12px"><summary>Nasıl hesaplandı?</summary>
+    <p class="small"><b>Süre:</b> konunun MEB programındaki ders saatinin %40'ı kadar özet tekrar, üstüne soru çözümü. Soru sayısı, konunun sınavda çıkma sıklığıyla artar. Bilgi sorusu 1, karışık soru 1,5, uzun yorum sorusu 2,2 dakika sayıldı; yanlışları inceleme payı %30.</p>
+    <p class="small" style="margin-top:8px"><b>Net:</b> konunun 2022–2026 TYT'lerindeki ortalama soru sayısı ile senin şimdiki başarın ve hedef başarı (soru tipine göre %80–90) arasındaki farkın çarpımı.</p>
+    <p class="small" style="margin-top:8px"><b>Varsayımlar:</b> bu oranlar ve dakikalar bizim seçimimiz. Türkçe konularının saati programda yok, inkılap tarihi ve felsefe saatleri de yaklaşık; bunlar tahminle girildi. AYT'de henüz az deneme olduğu için hesap yalnız TYT içindir.</p>
+    <p class="small" style="margin-top:8px"><b>Kaynaklar:</b> <a href="https://www.unirehberi.com/tyt-konulari-ve-soru-dagilimi/" target="_blank" rel="noopener">TYT soru dağılımı</a>, <a href="https://mufredat.meb.gov.tr/" target="_blank" rel="noopener">MEB 2018 öğretim programları</a>, <a href="https://unikazan.com/blog/2026-tyt-sorulari-nasildi-analiz/" target="_blank" rel="noopener">2026 TYT soru analizi</a>.</p>
+  </details>
+</div></section>
+<section id="s-matematik" hidden>
+  <div class="band form"><h2 id="mbas"></h2><p id="macik" style="margin-top:10px"></p><div class="bars" id="bant"></div><p class="muted small" style="margin-top:14px">Bütün TYT'lerin toplamı. XYS süre tutmadığı için boşun süreden mi bilgiden mi kaldığı bu veriden kesin anlaşılmaz; aşağıya süreyi yazdıkça netleşir.</p></div>
+  <div class="band iki"><div><h2>Hız çalışması</h2><p style="margin-top:8px">Bir soru seti seç, her soruda düğmeye bas. Hedefin üstünde kalan soruları sayar.</p>
+    <div class="row" style="margin-top:16px"><label for="hkonu">Konu<select id="hkonu"></select></label><label for="hsoru">Soru<input id="hsoru" type="number" min="1" max="60" value="10" style="width:90px"></label><label for="hsn">Hedef (sn/soru)<input id="hsn" type="number" min="10" max="600" value="90" style="width:120px"></label></div>
+    <p class="saat" id="saat" style="margin-top:22px" aria-live="off">00:00</p><p id="saatalt" class="muted" style="margin-top:6px">Hazır</p>
+    <div class="row" style="margin-top:14px"><button class="ana" id="hbasla">Başlat</button><button id="hsonra" disabled>Sonraki soru</button><button id="hbitir" disabled>Bitir</button></div>
+    <form id="hkaydet" hidden style="margin-top:16px"><div class="row"><label for="hd">Doğru<input id="hd" type="number" min="0" max="60" required style="width:90px"></label><label for="hy">Yanlış<input id="hy" type="number" min="0" max="60" required style="width:90px"></label><button class="ana">Kaydet</button><button type="button" id="hvazgec">Vazgeç</button></div></form></div>
+    <div><h2>Son setler</h2><ul class="is" id="hizlar"></ul></div></div>
+  <div class="band"><h2>Deneme deneme matematik</h2><p style="margin-top:8px">Son cevaplanan sorudan sonraki boşlar "sonda", önündekiler "atlanan" sayılır. Matematiğe ayrılan dakikayı yazarsan soru başına süre çıkar.</p><div class="scroll"><table><thead><tr><th>Deneme</th><th>D</th><th>Y</th><th>B</th><th>Net</th><th>İsabet</th><th>Atlanan</th><th>Sonda</th><th>Dakika</th><th>Sn/soru</th></tr></thead><tbody id="mtab"></tbody></table></div>
+    <h3 style="margin-top:36px">En çok boş bırakılan matematik konuları (TYT)</h3><div class="bars" id="mbos"></div></div>
+</section>
+<section id="s-denemeler" hidden>
+  <div class="band"><h2 id="nbas"></h2><div class="row" style="margin-top:14px"><label for="tur">Sınav türü<select id="tur"><option>TYT</option><option>AYT</option></select></label></div><svg id="grafik" role="img" aria-label="Denemelere göre toplam net"></svg>
+    <p class="muted small" id="aytnot" hidden>AYT'de yalnız matematik ve fen testleri analiz edilir. Edebiyat ve sosyal testleri tümüyle boş bırakıldığı için konu eksiği sayılmaz.</p>
+    <div class="scroll"><table><thead><tr><th>Deneme</th><th>Tarih</th><th>D</th><th>Y</th><th>B</th><th>Net</th></tr></thead><tbody id="dtab"></tbody></table></div></div>
+  <div class="band form"><h2>Ders dağılımı</h2><div class="row" style="margin-top:14px"><label for="dsec">Deneme<select id="dsec"></select></label></div><div class="scroll"><table><thead><tr><th>Ders</th><th>D</th><th>Y</th><th>B</th><th>Net</th></tr></thead><tbody id="ders"></tbody></table></div><h3 style="margin-top:28px">Bu denemenin yanlışları ve boşları</h3><div id="yanlis" style="margin-top:10px"></div></div>
+</section>
+<section id="s-konular" hidden><div class="band"><h2>Konu analizi</h2><p style="margin-top:8px">Her kutu konunun çıktığı bir deneme: doğru/yanlış/boş. Yayınların farklı adlandırdığı konular ana konuda birleştirildi.</p><div class="row" style="margin-top:16px"><label for="kders">Ders<select id="kders"></select></label><label for="kara">Konu ara<input id="kara" type="search" autocomplete="off"></label></div><ul class="is" id="klist"></ul></div></section>
+</main>
+<div id="bildir" role="status" hidden><span></span><button>Geri al</button></div>
+<script>
+// Konu adlarını ana konulara bağlar, eksikleri ve matematik boşlarını hesaplar.
+const KURAL = {
+  'Türkçe': [
+    ['Paragrafta ana düşünce', /ANA DÜŞÜNCE|PARAGRAFIN KONUSU|KARŞILAYAN SORU|KAPSAMLI YARGI/],
+    ['Paragrafta yardımcı düşünce', /YARDIMCI DÜŞÜNCE|SORUYA CEVAP|METNİ ANLAMA|ULAŞILAMAZ|SONUÇLAR ÇIKARMA|ŞİİR/],
+    ['Paragrafın yapısı', /PARAGRAFIN YAPISI|CÜMLE EKLEME|AKIŞINI BOZAN|İKİ PARÇAYA|İKİ PARAGRAFA|PARAGRAF TAMAMLAMA/],
+    ['Anlatım türleri', /ANLATIM T|GELİŞTİRME YOLLARI/],
+    ['Noktalama', /NOKTALAMA|VİRGÜL/],
+    ['Yazım kuralları', /YAZIM|YAZILIŞI|BÜYÜK HARF/],
+    ['Cümlede anlam', /CÜMLEDE ANLAM|CÜMLE YORUMLAMA|KARŞILAŞTIRMA/],
+    ['Cümlenin ögeleri ve türleri', /CÜMLENİN ÖGE|CÜMLE TÜR/],
+    ['Ekler ve sözcük yapısı', /^EKLER|ÇEKİM EK|SÖZCÜK YAPISI|SÖZCÜĞÜN KÖKÜ/],
+    ['Sözcük türleri ve fiilimsi', /SÖZCÜK TÜR|ZARF|ZAMİR|İSİM|FİİLİMSİ|TAMLAMA|KARMA DİL/],
+    ['Ses bilgisi', /SES BİLGİSİ/],
+    ['Sözcükte anlam', /SÖZCÜ|SÖZ ÖBEK|ANLAM İLİŞKİ|ÇOK ANLAM/],
+  ],
+  'Tarih': [
+    ['Millî Mücadele', /MİLLİ MÜCADELE|LOZAN|TBMM|MİLLET MECLİSİ|MUDANYA|MONDROS/],
+    ['Atatürkçülük ve inkılaplar', /ATATÜRK/],
+    ['İlk ve Orta Çağ Türk dünyası', /ORTA ÇAĞLARDA|İLK TÜRK DEVLET|DİĞER TÜRK|COĞRAFİ ŞARTLAR/],
+    ['İslam medeniyeti ve ilk Türk-İslam devletleri', /İSLAM|SELÇUKLU DEVLETİ/],
+    ['Türkiye Selçuklu ve beylikler', /SELÇUKLU TÜRKİYE|ANADOLU/],
+    ['Tarih bilimi', /TARİH BİLİMİ/],
+    ['XX. yüzyıl ve sonrası', /XX\. YÜZYIL|21\. YÜZYIL|BİRİNCİ DÜNYA/],
+    ['Osmanlı tarihi', /OSMANLI|ISLAHAT|DENGE STRATEJİSİ|VAKIF/],
+  ],
+  'Coğrafya': [
+    ['Doğal afetler', /AFET/],
+    ['İklim bilgisi', /İKLİM|SICAKLIK/],
+    ['Nüfus ve yerleşme', /NÜFUS|YERLEŞME|GÖÇ|ŞEHİR/],
+    ['Bölgeler ve ülkeler', /BÖLGE/],
+    ['İç ve dış kuvvetler', /KUVVETLER|TEKTONİK|YAPISI VE OLUŞUM/],
+    ['Toprak, su ve bitki', /TOPRAK|BİTKİ|SULARIN/],
+    ['Doğa ve insan', /İNSAN|ÇEVRE VE TOPLUM/],
+    ['Harita ve Dünya’nın hareketleri', /HARİTA|ŞEKLİ VE HAREKET/],
+  ],
+  'Felsefe': [
+    ['Bilgi felsefesi', /BİLGİ FELSEFESİ/], ['Varlık felsefesi', /VARLIK/], ['Ahlak felsefesi', /AHLAK/],
+    ['Sanat felsefesi', /SANAT/], ['Bilim felsefesi', /BİLİM FELSEFESİ/], ['Din felsefesi', /DİN FELSEFESİ/],
+    ['MÖ 6. – MS 2. yüzyıl felsefesi', /MÖ/], ['MS 2. – 15. yüzyıl felsefesi', /MS 2/], ['15. – 17. yüzyıl felsefesi', /15\.YY/],
+    ['18. – 19. yüzyıl felsefesi', /18\./], ['20. yüzyıl felsefesi', /20\./], ['Felsefeye giriş', /FELSEFE|FELSEFİ/],
+  ],
+  'Din Kültürü ve Ahlak Bilgisi': [
+    ['Hz. Muhammed', /MUHAMMED/], ['İbadet', /İBADET/], ['Ahlak ve değerler', /AHLAK|DEĞERLER/],
+    ['Vahiy, akıl ve İslam düşüncesi', /VAHİY|DÜŞÜNCESİNDE|BİLGİNİN KAYNAK/], ['Din, kültür, medeniyet', /KÜLTÜR|MEDENİYET|SOSYAL DEĞİŞİM/],
+    ['İnanç', /İNANÇ|İNANCI|ALLAH|İNSAN VE DİN|DİNİN TANIMI|AHİRET|KADER/],
+  ],
+  'Matematik': [
+    ['Trigonometri', /TRİGONO|YARIM\) AÇI|TOPLAM VE FARK/],
+    ['Limit ve süreklilik', /LİMİT|SÜREKLİLİĞİ/], ['Türev', /TÜREV/], ['İntegral', /İNTEGRAL/], ['Logaritma', /LOGARİTMA/],
+    ['Diziler', /DİZİ/], ['İkinci derece denklem ve parabol', /İKİNCİ DERECE|PARABOL/],
+    ['Analitik geometri ve dönüşümler', /ANALİTİK|DÖNÜŞÜM/],
+    ['Çember ve daire', /ÇEMBER|DAİRENİN/],
+    ['Katı cisimler', /KATI|PRİZMA|PİRAMİT|KÜRE|UZAY/],
+    ['Çokgenler ve dörtgenler', /ÇOKGEN|DÖRTGEN|KARE|YAMUK|DELTOİD|PARALELKENAR|KATLAMA/],
+    ['Üçgenler ve açılar', /ÜÇGEN|AÇI|PİSAGOR|ÖKLİD/],
+    ['Permütasyon, kombinasyon, olasılık', /OLASILI|PERMÜTASYON|KOMBİNASYON|SAYMA|BİNOM|SIRALANMA/],
+    ['Veri ve istatistik', /VERİ(?!Ş)|İSTATİSTİK|MERKEZİ|MEDYAN|DAİRE GRAFİĞİ/],
+    ['EBOB – EKOK', /OBEB|PERİYODİK|TAM BÖLEN/],
+    ['Problemler', /PROBLEM|YORUMLAMA SORU/],
+    ['Oran – orantı', /ORANTI/],
+    ['Bölme ve bölünebilme', /BÖLME|BÖLÜNEBİLME|ASAL ÇARPAN/],
+    ['Köklü ifadeler', /KÖKLÜ/], ['Üslü ifadeler', /ÜSLÜ/], ['Mutlak değer', /MUTLAK/],
+    ['Polinomlar', /POLİNOM/], ['Fonksiyonlar', /FONKSİYON/], ['Kümeler', /KÜME(?!LERİ)|KÜMELER(?!İ)/],
+    ['Mantık', /MANTIK|ÖNERME/],
+    ['Denklem ve eşitsizlikler', /DENKLEM|EŞİTSİZLİK|ARALIKLAR/],
+    ['Temel kavramlar ve sayılar', /SAYI|FAKTÖRİYEL|İŞLEM/],
+  ],
+  'Fizik': [
+    ['Isı ve sıcaklık', /ISI|ISIL|SICAKLIK/], ['Dalgalar', /DALGA/],
+    ['Manyetizma ve indüksiyon', /MANYET|MIKNATIS|TRANSFORMATÖR|ALTERNATİF/],
+    ['Çembersel hareket ve açısal momentum', /ÇEMBERSEL|AÇISAL|DÖNME KİNETİK|KEPLER|HARMONİK/],
+    ['Modern fizik', /ATOMUN|FREKANS GRAFİĞİ|FOTODİ/],
+    ['Elektrostatik', /ELEKTRİK YÜKLÜ|ELEKTRİKSEL KUVVET|POTANSİYEL ENERJİ|SIĞAÇ|ELEKTRİKLENME/],
+    ['Elektrik devreleri', /ELEKTRİK/],
+    ['Optik', /OPTİK|AYNA|AYDINLANMA|RENK|KIRILMA/],
+    ['Kaldırma kuvveti', /KALDIRMA/], ['Basınç', /BASIN/],
+    ['Madde ve özellikleri', /MADDE|ADEZYON/],
+    ['İtme ve momentum', /MOMENTUM/], ['İş, güç ve enerji', /ENERJİ|^İŞ/],
+    ['Denge ve ağırlık merkezi', /DENGE|AĞIRLIK/],
+    ['Hareket ve kuvvet', /HAREKET|HIZ|KUVVET|NEWTON|ETKİ-TEPKİ|ATIŞ/],
+    ['Fizik bilimi ve büyüklükler', /FİZİK/],
+  ],
+  'Kimya': [
+    ['Elektrokimya', /ELEKTRO[TK]|İNDİRGENME/], ['Organik kimya', /ORGANİK|ALKEN|KARBONİL|HİBRİT/],
+    ['Tepkimelerde enerji ve hız', /TEPKİMELERDE (ENERJİ|ISI)|TEPKİME HIZ/],
+    ['Asit, baz ve tuzlar', /ASİT/], ['Kimyasal denge', /KİMYASAL DENGE|ÇÖKELME/],
+    ['Gazlar', /GAZ/],
+    ['Karışımlar ve çözeltiler', /KARIŞIM|ÇÖZÜN|ÇÖZELTİ|DERİŞİM|AYIRMA/],
+    ['Mol ve kimyasal hesaplamalar', /MOL KAVRAMI|HESAPLAMA|KANUN|KİMYASAL TEPKİMELER$/],
+    ['Atom ve periyodik sistem', /ATOM|PERİYODİK|ELEMENTLERİN/],
+    ['Kimyasal türler arası etkileşimler', /ETKİLEŞİM|BAĞI|BAĞLAR|DEĞİŞİMLER/],
+    ['Maddenin hâlleri', /HÂL|SIVI|KATILAR|VİSKOZ|BUHAR/],
+    ['Kimya bilimi ve günlük hayat', /KİMYA|ELEMENT SEMBOL|POLİMER/],
+  ],
+  'Biyoloji': [
+    ['Hücre zarından madde geçişi', /ZARINDAN|EKZOSİTOZ/],
+    ['Hücre bölünmeleri ve üreme', /MAYOZ|MİTOZ|BÖLÜNME|DÖNGÜSÜ VE KONTROL/],
+    ['Fotosentez, kemosentez ve solunum', /FOTOSENTEZ|^SOLUNUM$/],
+    ['Genden proteine', /PROTEİN|DNA|KEŞFİ/],
+    ['Bitki biyolojisi', /BİTKİ/],
+    ['İnsan fizyolojisi', /SİSTEM(?!DE| VE GÜNCEL)|DUYU|KANDA TAŞINMASI|BÜYÜME/],
+    ['Ekosistem ve çevre', /EKOSİSTEM|ÇEVRE|AZOT|BESLENME|KOMUN|POPULASYON|SİMBİYOTİK/],
+    ['Kalıtım', /KALITIM|MENDEL|SOYAĞA/],
+    ['Canlıların temel bileşenleri', /BİLEŞEN|NÜKLEİK|KARBONHİDRAT|YAĞLAR|ENZİM/],
+    ['Canlıların sınıflandırılması', /SINIFLAND|ÂLEM|OMURGALI|MEMELİ/],
+    ['Hücre', /HÜCRE|ORGANEL/], ['Canlıların ortak özellikleri', /ORTAK/],
+  ],
+};
+const buyuk = s => String(s).toLocaleUpperCase('tr');
+function anaKonu(ders, konu) {
+  const u = buyuk(konu);
+  for (const [ad, re] of KURAL[ders] || []) if (re.test(u)) return ad;
+  return String(konu);
+}
+const say = r => ({ d: (r.match(/\+/g) || []).length, y: (r.match(/-/g) || []).length, b: (r.match(/0/g) || []).length });
+const net = c => c.d - c.y / 4;
+
+// Bir konunun durumu, konunun çıktığı denemeler sırayla gezilerek bulunur.
+// Konu eksiği: art arda 2 denemede cevapların en az üçte biri yanlış.
+// Ağır eksik: art arda 3 denemede en az bir yanlış. İkisi de art arda 2 temiz denemeyle kapanır.
+// Boş kalıyor: art arda 2 denemede soruların en az yarısı boş.
+function konular(denemeler, calisma = {}) {
+  const m = new Map();
+  for (const e of denemeler) for (const [ders, s] of Object.entries(e.subjects)) {
+    s.t.forEach((t, i) => {
+      const ad = anaKonu(ders, t), id = ders + '|' + ad;
+      if (!m.has(id)) m.set(id, { id, ders, ad, g: [], d: 0, y: 0, b: 0 });
+      const k = m.get(id);
+      let g = k.g[k.g.length - 1];
+      if (!g || g.e !== e) k.g.push(g = { e, d: 0, y: 0, b: 0, q: [] });
+      const c = s.r[i] === '+' ? 'd' : s.r[i] === '-' ? 'y' : 'b';
+      g[c]++; k[c]++; g.q.push([i + 1, t, c]);
+    });
+  }
+  for (const k of m.values()) {
+    let acik = false, yan = 0, temiz = 0, bos = 0, agir = 0, dizi = 0, hatasiz = 0;
+    const c = calisma[k.id] || {};
+    for (const g of k.g) {
+      const cevap = g.d + g.y;
+      g.kotu = g.y > 0 && g.y * 3 >= cevap;
+      if (cevap) {
+        if (g.kotu) { yan++; temiz = 0; } else { yan = 0; temiz++; }
+        if (yan >= 2) acik = true;
+        if (temiz >= 2) acik = false;
+        if (g.y) { dizi++; hatasiz = 0; } else { dizi = 0; hatasiz++; }
+        if (dizi >= 3) agir = Math.max(agir, dizi);
+        if (hatasiz >= 2) agir = 0;
+      }
+      bos = g.b * 2 >= g.b + cevap ? bos + 1 : 0;
+    }
+    const son = k.g[k.g.length - 1];
+    k.seri = yan; k.agir = agir; k.bosSeri = bos;
+    k.durum = acik || agir ? 'eksik' : (yan === 1 ? 'izle' : (bos >= 2 ? 'bos' : 'iyi'));
+    k.calisti = c.tarih || null;
+    k.sonra = c.tarih ? k.g.filter(g => g.e.date > c.tarih) : [];
+    k.bekliyor = !!c.tarih && (k.durum !== 'iyi' || k.sonra.length < 2) && !k.sonra.some(g => g.kotu || g.b * 2 >= g.b + g.d + g.y);
+    k.sonTarih = son.e.date;
+  }
+  return [...m.values()];
+}
+// Hızlı net hesabı, yalnız TYT. Her konu: [ÖSYM 2022–2026 soru ortalaması, MEB ders saati, soru tipi].
+// Türkçe programında konu saati verilmediği için Türkçe saatleri varsayımdır.
+const TIP = { bilgi: { ad: 'çoğu bilgi sorusu', dk: 1, hedef: .9 }, karma: { ad: 'standart ve yeni nesil karışık', dk: 1.5, hedef: .85 }, yorum: { ad: 'çoğu yeni nesil ve yorum', dk: 2.2, hedef: .8 } };
+const SINAV = {
+  'Türkçe|Paragrafta ana düşünce': [7.4, 24, 'yorum'], 'Türkçe|Paragrafta yardımcı düşünce': [12.6, 40, 'yorum'], 'Türkçe|Paragrafın yapısı': [5, 16, 'yorum'], 'Türkçe|Anlatım türleri': [1.2, 6, 'karma'],
+  'Türkçe|Noktalama': [2, 6, 'bilgi'], 'Türkçe|Yazım kuralları': [2, 8, 'bilgi'], 'Türkçe|Cümlede anlam': [3.6, 8, 'yorum'], 'Türkçe|Sözcükte anlam': [3.8, 8, 'karma'],
+  'Türkçe|Cümlenin ögeleri ve türleri': [.65, 8, 'bilgi'], 'Türkçe|Ekler ve sözcük yapısı': [.5, 10, 'bilgi'], 'Türkçe|Sözcük türleri ve fiilimsi': [1.05, 16, 'bilgi'], 'Türkçe|Ses bilgisi': [.2, 4, 'bilgi'],
+  'Tarih|İlk ve Orta Çağ Türk dünyası': [1, 12, 'karma'], 'Tarih|İslam medeniyeti ve ilk Türk-İslam devletleri': [1, 24, 'karma'], 'Tarih|Osmanlı tarihi': [1, 60, 'karma'], 'Tarih|Millî Mücadele': [1, 20, 'karma'], 'Tarih|Atatürkçülük ve inkılaplar': [1, 16, 'karma'],
+  'Coğrafya|Doğal afetler': [1, 8, 'karma'], 'Coğrafya|İklim bilgisi': [1, 18, 'karma'], 'Coğrafya|Nüfus ve yerleşme': [.8, 24, 'karma'], 'Coğrafya|Bölgeler ve ülkeler': [.8, 9, 'karma'], 'Coğrafya|İç ve dış kuvvetler': [.6, 18, 'karma'], 'Coğrafya|Harita ve Dünya’nın hareketleri': [.6, 11, 'karma'],
+  'Felsefe|Felsefeye giriş': [1, 18, 'yorum'], 'Felsefe|Bilgi felsefesi': [1.8, 8, 'yorum'], 'Felsefe|Varlık felsefesi': [.6, 8, 'yorum'], 'Felsefe|Ahlak felsefesi': [.8, 8, 'yorum'], 'Felsefe|Bilim felsefesi': [.2, 6, 'yorum'], 'Felsefe|Din felsefesi': [.2, 6, 'yorum'], 'Felsefe|MÖ 6. – MS 2. yüzyıl felsefesi': [.2, 8, 'yorum'], 'Felsefe|20. yüzyıl felsefesi': [.2, 8, 'yorum'],
+  'Din Kültürü ve Ahlak Bilgisi|İnanç': [2.8, 50, 'karma'], 'Din Kültürü ve Ahlak Bilgisi|İbadet': [.2, 14, 'karma'], 'Din Kültürü ve Ahlak Bilgisi|Hz. Muhammed': [.8, 14, 'karma'], 'Din Kültürü ve Ahlak Bilgisi|Vahiy, akıl ve İslam düşüncesi': [.6, 14, 'karma'], 'Din Kültürü ve Ahlak Bilgisi|Din, kültür, medeniyet': [.6, 14, 'karma'],
+  'Matematik|Temel kavramlar ve sayılar': [4.6, 8, 'karma'], 'Matematik|Bölme ve bölünebilme': [1, 8, 'karma'], 'Matematik|EBOB – EKOK': [.2, 4, 'yorum'], 'Matematik|Denklem ve eşitsizlikler': [1.4, 24, 'karma'], 'Matematik|Mutlak değer': [1.2, 6, 'karma'], 'Matematik|Üslü ifadeler': [1, 9, 'karma'], 'Matematik|Köklü ifadeler': [1, 9, 'karma'], 'Matematik|Oran – orantı': [1, 6, 'karma'], 'Matematik|Problemler': [12.2, 36, 'yorum'],
+  'Matematik|Kümeler': [1, 20, 'karma'], 'Matematik|Mantık': [1.2, 12, 'karma'], 'Matematik|Fonksiyonlar': [1, 42, 'karma'], 'Matematik|Permütasyon, kombinasyon, olasılık': [2.2, 38, 'yorum'], 'Matematik|Veri ve istatistik': [1, 16, 'karma'], 'Matematik|Üçgenler ve açılar': [4.4, 70, 'karma'], 'Matematik|Çokgenler ve dörtgenler': [3.4, 50, 'karma'], 'Matematik|Katı cisimler': [2, 20, 'yorum'], 'Matematik|Analitik geometri ve dönüşümler': [.2, 24, 'karma'],
+  'Fizik|Madde ve özellikleri': [1, 8, 'karma'], 'Fizik|Hareket ve kuvvet': [1, 20, 'karma'], 'Fizik|Isı ve sıcaklık': [1, 14, 'karma'], 'Fizik|Elektrostatik': [.6, 8, 'karma'], 'Fizik|Elektrik devreleri': [.6, 18, 'karma'], 'Fizik|Basınç': [.2, 8, 'karma'], 'Fizik|Kaldırma kuvveti': [.6, 8, 'karma'], 'Fizik|Dalgalar': [.8, 18, 'karma'], 'Fizik|Optik': [1.2, 20, 'karma'],
+  'Kimya|Kimya bilimi ve günlük hayat': [.8, 18, 'bilgi'], 'Kimya|Atom ve periyodik sistem': [1, 16, 'bilgi'], 'Kimya|Maddenin hâlleri': [1, 20, 'karma'], 'Kimya|Kimyasal türler arası etkileşimler': [1.2, 22, 'bilgi'], 'Kimya|Mol ve kimyasal hesaplamalar': [.8, 28, 'karma'], 'Kimya|Asit, baz ve tuzlar': [1, 14, 'bilgi'], 'Kimya|Karışımlar ve çözeltiler': [1, 18, 'karma'],
+  'Biyoloji|Canlıların ortak özellikleri': [.4, 4, 'bilgi'], 'Biyoloji|Canlıların temel bileşenleri': [.6, 22, 'bilgi'], 'Biyoloji|Hücre': [.8, 14, 'bilgi'], 'Biyoloji|Hücre zarından madde geçişi': [.4, 8, 'karma'], 'Biyoloji|Canlıların sınıflandırılması': [.8, 24, 'bilgi'], 'Biyoloji|Hücre bölünmeleri ve üreme': [1, 18, 'karma'], 'Biyoloji|Kalıtım': [1, 30, 'karma'], 'Biyoloji|Ekosistem ve çevre': [1, 24, 'karma'],
+};
+function hizliNet(denemeler) {
+  const T = denemeler.filter(e => e.type === 'TYT'), K = konular(T), dersNet = {};
+  for (const k of K) { const x = dersNet[k.ders] ??= [0, 0]; x[0] += net(k); x[1] += k.d + k.y + k.b; }
+  return K.filter(k => k.y && SINAV[k.id]).map(k => {
+    const [soru, ders, tip] = SINAV[k.id], t = TIP[tip], n = k.d + k.y + k.b;
+    // Az soruluk konularda sonuç, dersin genel başarısına 4 soruluk ağırlıkla yaklaştırılır.
+    const simdi = (net(k) + 4 * dersNet[k.ders][0] / dersNet[k.ders][1]) / (n + 4);
+    const kazanc = Math.max(0, soru * (t.hedef - simdi));
+    const soruSayisi = Math.round((40 + 20 * soru) / 10) * 10;
+    const saat = ders * 40 / 60 * .4 + soruSayisi * t.dk / 60 * 1.3;
+    return { ...k, soru, dersSaati: ders, tip, simdi, kazanc, soruSayisi, saat, birNet: saat / (kazanc || 1e-9) };
+  }).sort((a, b) => a.birNet - b.birNet);
+}
+function matematik(e) {
+  const r = e.subjects.Matematik.r, c = say(r), son = Math.max(r.lastIndexOf('+'), r.lastIndexOf('-')) + 1;
+  return { e, r, ...c, net: net(c), cevap: c.d + c.y, son, sonda: r.length - son, arada: c.b - (r.length - son), isabet: c.d / (c.d + c.y || 1) };
+}
+{
+const $ = i => document.getElementById(i);
+const h = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const f = (n, k = 2) => Number(n).toLocaleString('tr-TR', { maximumFractionDigits: k });
+const AY = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const gun = d => { const p = String(d).split('-'); return +p[2] + ' ' + (AY[p[1] - 1] || ''); };
+const bugun = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
+const slug = s => s.toLocaleLowerCase('tr').replace(/[çğıöşüâî]/g, c => ({ ç:'c', ğ:'g', ı:'i', ö:'o', ş:'s', ü:'u', â:'a', î:'i' })[c]).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const DERS = Object.keys(KURAL), HIZLI_SON = '2026-12-25';
+let db = null, D = [], cal = {}, elle = [], sure = {}, hiz = [], durum = null, K = [], hazir = false;
+
+const kutu = k => `<div class="seri">${k.g.map(g => `<span class="${g.y ? 'y' : g.d && !g.b ? 'd' : ''}" title="${h(g.e.name)}">${h(gun(g.e.date))} · ${g.d}/${g.y}/${g.b}</span>`).join('')}</div>`;
+const calId = k => slug(k.id);
+function etiket(k) {
+  if (k.elle) return '<span class="tag gri">Elle eklendi</span>';
+  if (k.agir) return `<span class="tag dol">Ağır eksik</span><span class="tag">art arda ${k.agir} denemede yanlış</span>`;
+  if (k.durum === 'eksik') return `<span class="tag dol">Konu eksiği</span>${k.seri >= 2 ? `<span class="tag">${k.seri} denemedir yanlış</span>` : ''}`;
+  if (k.durum === 'bos') return `<span class="tag">${k.bosSeri} denemedir boş</span>`;
+  return '<span class="tag gri">İzlemede</span>';
+}
+function oneri(k) {
+  if (k.elle) return '';
+  const s = (cal[k.id] || {}).sebep;
+  if (k.durum === 'bos') return s === 'sure' ? 'Konu biliniyor: süreli 10 soruluk setlerle hızlan.' : s === 'bilgi' ? 'Önce konu tekrarı, sonra süresiz 20 soru.' : 'Boşun nedenini seç, öneri ona göre değişsin.';
+  return 'Konu tekrarı, ardından 20 soru ve denemelerdeki yanlışların yeniden çözümü.';
+}
+function satir(k, eylem = true) {
+  const s = (cal[k.id] || {}).sebep || '';
+  return `<li><div>${etiket(k)}<h3 style="margin-top:6px">${h(k.ad)}</h3><p class="muted small">${h(k.ders)}${k.elle ? '' : ` · toplam ${k.d} doğru, ${k.y} yanlış, ${k.b} boş`}</p>${eylem ? `<p class="small">${oneri(k)}</p>` : ''}${k.elle ? '' : kutu(k)}</div>${eylem ? `<div class="act">${!k.elle && k.durum === 'bos' ? `<select data-sebep="${h(k.id)}" aria-label="${h(k.ad)} neden boş"><option value="">Neden boş?</option><option value="sure"${s === 'sure' ? ' selected' : ''}>Süre yetmedi</option><option value="bilgi"${s === 'bilgi' ? ' selected' : ''}>Konuyu bilmiyorum</option></select>` : ''}<button data-calistim="${h(k.id)}">Çalıştım</button></div>` : ''}</li>`;
+}
+const bosyazi = t => `<li><p class="muted">${t}</p></li>`;
+
+function ciz() {
+  if (!hazir) return;
+  $('yukle').hidden = D.length > 0; $('ana').hidden = !D.length; document.querySelector('nav').hidden = false;
+  if (!D.length) { $('yukle').textContent = 'Henüz deneme kaydı yok. İlk aktarımdan sonra denemeler burada görünecek.'; return; }
+  K = konular(D, cal);
+  const T = D.filter(e => e.type === 'TYT'), M = T.filter(e => e.subjects.Matematik).map(matematik);
+  const el = elle.map(x => ({ ...x, elle: true, id: 'elle|' + x._id }));
+  const sira = (a, b) => b.y - a.y || b.b - a.b || b.sonTarih.localeCompare(a.sonTarih);
+  const acik = K.filter(k => (k.durum === 'eksik' || k.durum === 'bos') && !k.bekliyor).sort(sira);
+  const hepsi = [...acik, ...el.filter(x => !x.tarih)];
+
+  // Özet
+  const bant = [0, 1, 2, 3].map(i => { const c = { d: 0, y: 0, b: 0 }; M.forEach(m => { const s = say(m.r.slice(i * 10, i * 10 + 10)); c.d += s.d; c.y += s.y; c.b += s.b; }); return { ad: `${i * 10 + 1}–${i * 10 + 10}. sorular`, ...c, n: c.d + c.y + c.b }; });
+  if (M.length) {
+    const z = [...bant].sort((a, b) => b.b / b.n - a.b / a.n)[0];
+    const td = M.reduce((a, m) => a + m.d, 0), ty = M.reduce((a, m) => a + m.y, 0), tb = M.reduce((a, m) => a + m.b, 0), is = td / (td + ty || 1);
+    const sona = M.filter(m => m.sonda <= 3).length;
+    $('baslik').textContent = `Matematikte ${z.ad.replace('. sorular', '')} arası sorularda boş oranı %${f(100 * z.b / z.n, 0)}`;
+    $('altbaslik').textContent = `Cevaplanan matematik sorularında isabet %${f(100 * is, 0)}. ` + (tb > ty * 1.25 ? `Net kaybının büyük kısmı yanlıştan değil, ${M.length} TYT'de boş bırakılan ${tb} sorudan geliyor.` : `${M.length} TYT'de ${ty} yanlış, ${tb} boş var.`);
+    $('optik').innerHTML = M.map(m => `<div class="or"><span>${h(gun(m.e.date))}</span>${[...m.r].map(c => `<i class="${c === '+' ? 'd' : c === '-' ? 'y' : ''}"></i>`).join('')}<span>${f(m.net)}</span></div>`).join('');
+    const s = T[T.length - 1], o = T[T.length - 2];
+    $('figs').innerHTML = [[f(s.net), `son TYT neti, ${gun(s.date)}${o ? ` (${s.net >= o.net ? '+' : ''}${f(s.net - o.net)})` : ''}`], [f(T.reduce((a, e) => a + e.net, 0) / T.length), `${T.length} TYT ortalaması`], [f(M[M.length - 1].net), `son matematik neti, ortalama ${f(M.reduce((a, m) => a + m.net, 0) / M.length)}`], [K.filter(k => k.durum === 'eksik' && !k.bekliyor).length, 'açık konu eksiği']].map(([a, b]) => `<div><b>${h(a)}</b>${h(b)}</div>`).join('');
+    $('mbas').textContent = sona * 2 >= M.length ? 'Sona ulaşılıyor, ortadaki sorular atlanıyor' : 'Son sorulara sıra gelmiyor';
+    $('macik').textContent = `${M.length} TYT'nin ${sona} tanesinde 37. soru veya sonrası cevaplanmış. Boşların ${M.reduce((a, m) => a + m.arada, 0)} tanesi arada atlanan, ${M.reduce((a, m) => a + m.sonda, 0)} tanesi sonda kalan soru.`;
+    $('bant').innerHTML = bant.map(b => cubuk(b.ad, b)).join('');
+  }
+  $('ilk').innerHTML = hepsi.slice(0, 5).map(k => satir(k)).join('') || bosyazi('Açık konu yok.');
+  $('aktarim').textContent = durum ? `Son kontrol: ${durum.toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}. ${D.length} deneme kayıtlı.${Date.now() - durum > 2 * 864e5 ? ' İki gündür güncellenmedi, GitHub’da hata olabilir.' : ''}` : '';
+
+  // Çalışılacaklar
+  const fd = $('fders').value, fe = $('fdurum').value;
+  $('liste').innerHTML = hepsi.filter(k => (!fd || k.ders === fd) && (!fe || (fe === 'elle' ? k.elle : !k.elle && (fe === 'agir' ? k.agir : k.durum === fe && !k.agir)))).map(k => satir(k)).join('') || bosyazi('Bu seçimde açık konu yok.');
+  const bek = [...K.filter(k => k.bekliyor), ...el.filter(x => x.tarih)];
+  $('bekleyen').innerHTML = bek.map(k => `<li><div><h3>${h(k.ad)}</h3><p class="muted small">${h(k.ders)} · ${h(gun(k.tarih || k.calisti))} günü çalışıldı${k.elle ? '' : k.sonra.length ? `, sonra ${k.sonra.length} denemede sorunsuz` : ', yeni deneme bekleniyor'}</p></div><div class="act"><button data-geri="${h(k.id)}">Listeye geri al</button>${k.elle ? `<button data-sil="${h(k._id)}">Sil</button>` : ''}</div></li>`).join('') || bosyazi('"Çalıştım" dediğin konular burada bekler. Sonraki denemede yanlış çıkarsa listeye döner.');
+  const iz = K.filter(k => k.durum === 'izle').sort(sira);
+  $('izlebas').textContent = `İzlemede (${iz.length})`; $('izle').innerHTML = iz.map(k => satir(k, false)).join('');
+
+  // Hızlı net kazanma: en az 2 yanlışı olan, 10 saatten kısa süren konuların en verimlileri
+  // Bu liste araştırmaya dayandığı için HIZLI_SON tarihine kadarki denemelerle sabittir.
+  const hd = D.filter(e => e.date <= HIZLI_SON), hk = konular(hd);
+  const HN = hizliNet(hd).filter(k => hk.find(x => x.id === k.id).y >= 2 && !K.find(x => x.id === k.id).bekliyor && k.kazanc >= .3);
+  const yarim = x => f(Math.round(x * 2) / 2, 1), uzun = HN.filter(k => k.saat > 10).slice(0, 3);
+  $('hizlinet').innerHTML = HN.filter(k => k.saat <= 10).slice(0, 8).map(k => `<li><div><h3>${h(k.ad)} <span style="white-space:nowrap">(≈ ${yarim(k.saat)} saat)</span></h3><p class="muted small">${h(k.ders)} · deneme başına yaklaşık +${f(k.kazanc, 1)} net · tekrar ve ${k.soruSayisi} soru, ${TIP[k.tip].ad}</p></div><div class="act"><button data-calistim="${h(k.id)}">Çalıştım</button></div></li>`).join('') || bosyazi('Şu an kısa sürede net getirecek konu görünmüyor.');
+  $('hizliuzun').textContent = uzun.length ? `10 saatten uzun sürdüğü için listeye alınmayan, getirisi yüksek konular: ${uzun.map(k => `${k.ad} (≈ ${f(k.saat, 0)} saat)`).join(', ')}.` : '';
+  // Matematik
+  $('mtab').innerHTML = [...M].reverse().map(m => { const dk = (sure[m.e._id] || {}).dk; return `<tr><td>${h(m.e.name)}<br><span class="muted small">${h(gun(m.e.date))}</span></td><td>${m.d}</td><td>${m.y}</td><td>${m.b}</td><td><b>${f(m.net)}</b></td><td>%${f(100 * m.isabet, 0)}</td><td>${m.arada}</td><td>${m.sonda}</td><td><input type="number" min="1" max="165" inputmode="numeric" id="dk-${h(m.e._id)}" data-dk="${h(m.e._id)}" value="${h(dk || '')}" aria-label="${h(m.e.name)} matematik dakikası"></td><td>${dk && m.cevap ? f(dk * 60 / m.cevap, 0) : '–'}</td></tr>`; }).join('');
+  const mk = konular(T).filter(k => k.ders === 'Matematik').sort((a, b) => b.b - a.b).slice(0, 10);
+  $('mbos').innerHTML = mk.map(k => cubuk(k.ad, k)).join('');
+  if (!$('hkonu').options.length) $('hkonu').innerHTML = [...mk.map(k => k.ad), ...KURAL.Matematik.map(k => k[0]).filter(a => !mk.some(k => k.ad === a))].map(a => `<option>${h(a)}</option>`).join('');
+  $('hizlar').innerHTML = [...hiz].sort((a, b) => b.zaman - a.zaman).slice(0, 8).map(x => `<li><div><h3>${h(x.konu)}</h3><p class="muted small">${h(gun(x.tarih))} · ${h(x.soru)} soru · ${h(x.d)} doğru, ${h(x.y)} yanlış</p></div><b>${f(x.sn / x.soru, 0)} sn/soru<span class="muted small"> (hedef ${h(x.hedef)})</span></b></li>`).join('') || bosyazi('Tamamladığın setler burada birikir.');
+
+  // Denemeler
+  const tur = $('tur').value, L = D.filter(e => e.type === tur), enc = [...L].sort((a, b) => b.net - a.net)[0];
+  $('aytnot').hidden = tur !== 'AYT';
+  $('nbas').textContent = enc ? `En yüksek ${tur} neti ${f(enc.net)}, ${gun(enc.date)}` : `${tur} kaydı yok`;
+  $('dtab').innerHTML = [...L].reverse().map(e => { const c = topla(e); return `<tr><td>${h(e.name)}</td><td>${h(gun(e.date))}</td><td>${c.d}</td><td>${c.y}</td><td>${c.b}</td><td><b>${f(e.net)}</b></td></tr>`; }).join('');
+  const eski = $('dsec').value;
+  $('dsec').innerHTML = [...D].reverse().map(e => `<option value="${h(e._id)}">${h(gun(e.date))} · ${h(e.name)}</option>`).join('');
+  if (D.some(e => e._id === eski)) $('dsec').value = eski;
+  const e = D.find(x => x._id === $('dsec').value);
+  $('ders').innerHTML = Object.entries(e.subjects).map(([d, s]) => { const c = say(s.r); return `<tr><td>${h(d)}</td><td>${c.d}</td><td>${c.y}</td><td>${c.b}</td><td><b>${f(net(c))}</b></td></tr>`; }).join('');
+  $('yanlis').innerHTML = Object.entries(e.subjects).map(([d, s]) => { const x = c => s.t.map((t, i) => s.r[i] === c ? `${i + 1}. ${h(t)}` : '').filter(Boolean).join('; '); const y = x('-'), b = x('0'); return y || b ? `<details><summary>${h(d)}</summary>${y ? `<p class="small"><b>Yanlış:</b> ${y}</p>` : ''}${b ? `<p class="small" style="margin-top:6px"><b>Boş:</b> ${b}</p>` : ''}</details>` : ''; }).join('');
+  grafik(L);
+  konuCiz();
+}
+const topla = e => Object.values(e.subjects).reduce((a, s) => { const c = say(s.r); return { d: a.d + c.d, y: a.y + c.y, b: a.b + c.b }; }, { d: 0, y: 0, b: 0 });
+const cubuk = (ad, c) => { const n = c.d + c.y + c.b || 1; return `<div class="bar"><span>${h(ad)}</span><div><u style="width:${100 * c.d / n}%"></u><s style="width:${100 * c.y / n}%"></s></div><span>${c.d} D, ${c.y} Y, <b>${c.b} B</b></span></div>`; };
+function konuCiz() {
+  const a = buyuk($('kara').value.trim()), d = $('kders').value;
+  $('klist').innerHTML = K.filter(k => a ? buyuk(k.ad).includes(a) || k.g.some(g => g.q.some(q => buyuk(q[1]).includes(a))) : k.ders === d).sort((x, y) => y.y - x.y || y.b - x.b).map(k => { const n = k.d + k.y + k.b; return `<li><div>${k.durum !== 'iyi' ? etiket(k) : ''}<h3 style="margin-top:4px">${h(k.ad)}</h3><p class="muted small">${h(k.ders)} · ${n} soru</p>${kutu(k)}</div><b>%${f(100 * k.d / n, 0)} doğru</b></li>`; }).join('') || bosyazi('Eşleşen konu yok.');
+}
+let son = [];
+function grafik(L) {
+  son = L; const s = $('grafik'), W = s.clientWidth, H = 250; if (!W || !L.length) { s.innerHTML = ''; return; }
+  const mx = Math.max(...L.map(e => e.net)), mn = Math.min(...L.map(e => e.net)), a = Math.max(0, mn - (mx - mn) * .3 - 2), x = i => L.length > 1 ? 28 + i * (W - 56) / (L.length - 1) : W / 2, y = v => 34 + (1 - (v - a) / (mx - a || 1)) * (H - 84);
+  const dar = (W - 56) / L.length < 44;
+  s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  s.innerHTML = `<polyline points="${L.map((e, i) => x(i) + ',' + y(e.net)).join(' ')}" fill="none" stroke="var(--line)" stroke-width="3"/>` + L.map((e, i) => `<circle cx="${x(i)}" cy="${y(e.net)}" r="7" fill="${e.net === mx ? 'var(--red)' : 'var(--lead)'}"/>${!dar || i % 2 === (L.length - 1) % 2 || e.net === mx ? `<text x="${x(i)}" y="${y(e.net) - 13}" text-anchor="middle" font-weight="700">${f(e.net)}</text>` : ''}${!dar || i % 2 === (L.length - 1) % 2 ? `<text x="${x(i)}" y="${H - 12}" text-anchor="middle">${h(gun(e.date))}</text>` : ''}`).join('');
+}
+const izleyen = new ResizeObserver(() => grafik(son)); izleyen.observe($('grafik'));
+
+// Kayıt
+let geri = null, zb;
+function bildir(t, g) { $('bildir').firstElementChild.textContent = t; $('bildir').lastElementChild.hidden = !g; geri = g; $('bildir').hidden = false; clearTimeout(zb); zb = setTimeout(() => $('bildir').hidden = true, 7000); }
+$('bildir').lastElementChild.onclick = () => { $('bildir').hidden = true; geri && geri(); };
+async function yaz(is) { try { await is(); return true; } catch (e) { bildir('Kaydedilemedi. Bağlantını kontrol edip yeniden dene.'); ciz(); return false; } }
+const calYaz = (id, x) => yaz(() => db.doc('calisma/' + slug(id)).set({ ...(cal[id] || {}), konu: id, ...x }));
+async function isaret(id, tarih) {
+  const ok = id.startsWith('elle|') ? await yaz(() => db.doc('elle/' + id.slice(5)).update({ tarih })) : await calYaz(id, { tarih });
+  return ok;
+}
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('button'); if (!b) return; const s = b.dataset;
+  if (s.calistim) { b.disabled = true; if (await isaret(s.calistim, bugun())) bildir('Çalışıldı olarak işaretlendi.', () => isaret(s.calistim, null)); }
+  else if (s.geri) { b.disabled = true; await isaret(s.geri, null); }
+  else if (s.sil) { const x = elle.find(e => e._id === s.sil); if (await yaz(() => db.doc('elle/' + s.sil).delete())) bildir('Konu silindi.', () => { const { _id, ...v } = x; yaz(() => db.doc('elle/' + _id).set(v)); }); }
+});
+document.addEventListener('change', ev => {
+  const t = ev.target, s = t.dataset;
+  if (s.sebep) calYaz(s.sebep, { sebep: t.value });
+  else if (s.dk) { const v = +t.value; if (!t.value) yaz(() => db.doc('sure/' + s.dk).delete()); else if (v >= 1 && v <= 165) yaz(() => db.doc('sure/' + s.dk).set({ dk: v })); else bildir('Dakika 1 ile 165 arasında olmalı.'); }
+  else if (['fders', 'fdurum', 'tur', 'dsec'].includes(t.id)) ciz();
+  else if (t.id === 'kders') { $('kara').value = ''; konuCiz(); }
+});
+$('kara').addEventListener('input', konuCiz);
+$('ekle').onsubmit = async ev => { ev.preventDefault(); const ad = $('ekkonu').value.trim(); if (!ad) return; if (await yaz(() => db.doc('elle/' + Date.now().toString(36)).set({ ad, ders: $('ekders').value, tarih: null }))) { $('ekkonu').value = ''; bildir('Konu listeye eklendi.'); } };
+
+// Hız çalışması: başlangıç anı saklanır, sayfa yenilense de sürer
+let hs = null; try { hs = JSON.parse(localStorage.getItem('hiz') || 'null'); } catch (e) {}
+const sakla = () => { try { hs ? localStorage.setItem('hiz', JSON.stringify(hs)) : localStorage.removeItem('hiz'); } catch (e) {} };
+const ss = n => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(Math.floor(n % 60)).padStart(2, '0');
+function saat() {
+  const var_ = !!hs, bitti = var_ && !!hs.bitis; $('hbasla').disabled = var_; $('hsonra').disabled = $('hbitir').disabled = !var_ || bitti; $('hkaydet').hidden = !bitti;
+  if (!var_) { $('saat').textContent = '00:00'; $('saatalt').textContent = 'Hazır'; return; }
+  const s = ((hs.bitis || Date.now()) - hs.bas) / 1000, l = (hs.bitis || Date.now()) - (hs.tur[hs.tur.length - 1] || hs.bas), asan = hs.tur.filter((t, i) => t - (hs.tur[i - 1] || hs.bas) > hs.hedef * 1000).length;
+  $('saat').textContent = ss(s);
+  $('saatalt').textContent = bitti ? `${hs.tur.length} soru, soru başına ${f(s / hs.tur.length, 0)} sn. ${asan} soru hedefi aştı.` : `${hs.konu}: ${hs.tur.length + 1}. soru / ${hs.soru}, bu soruda ${ss(l / 1000)}. ${asan} soru hedefi aştı.`;
+}
+$('hbasla').onclick = () => { const n = Math.min(60, Math.max(1, +$('hsoru').value || 10)), t = Math.min(600, Math.max(10, +$('hsn').value || 90)); hs = { konu: $('hkonu').value, soru: n, hedef: t, bas: Date.now(), tur: [] }; sakla(); saat(); };
+$('hsonra').onclick = () => { hs.tur.push(Date.now()); if (hs.tur.length >= hs.soru) hs.bitis = Date.now(); sakla(); saat(); };
+$('hbitir').onclick = () => { if (!hs.tur.length) { hs = null; } else hs.bitis = hs.tur[hs.tur.length - 1]; sakla(); saat(); };
+$('hvazgec').onclick = () => { hs = null; sakla(); saat(); };
+$('hkaydet').onsubmit = async ev => { ev.preventDefault(); const d = +$('hd').value, y = +$('hy').value; if (d + y > hs.tur.length) { bildir(`Doğru ve yanlış toplamı ${hs.tur.length} soruyu aşamaz.`); return; } const x = { konu: hs.konu, soru: hs.tur.length, hedef: hs.hedef, sn: Math.round((hs.bitis - hs.bas) / 1000), d, y, tarih: bugun(), zaman: Date.now() }; if (await yaz(() => db.doc('hiz/' + x.zaman.toString(36)).set(x))) { hs = null; sakla(); saat(); $('hkaydet').reset(); bildir('Set kaydedildi.'); } };
+setInterval(() => { if (hs && !hs.bitis) saat(); }, 500); saat();
+
+// Bölümler
+const BL = ['ozet', 'calisilacak', 'hizli-net', 'matematik', 'denemeler', 'konular'];
+function git() { const a = BL.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'ozet'; BL.forEach(b => $('s-' + b).hidden = b !== a); document.querySelectorAll('nav a').forEach(n => n.hash === '#' + a ? n.setAttribute('aria-current', 'page') : n.removeAttribute('aria-current')); scrollTo(0, 0); }
+addEventListener('hashchange', git); git();
+$('fders').insertAdjacentHTML('beforeend', DERS.map(d => `<option>${d}</option>`).join(''));
+$('ekders').innerHTML = DERS.map(d => `<option>${d}</option>`).join(''); $('kders').innerHTML = $('ekders').innerHTML; $('kders').value = $('ekders').value = 'Matematik';
+
+// Kişisel işaretler bu cihazda durur
+const YER = 'deneme-takip:';
+const yerel = { calisma: a => cal = Object.fromEntries(a.map(x => [x.konu, x])), elle: a => elle = a, sure: a => sure = Object.fromEntries(a.map(x => [x._id, x])), hiz: a => hiz = a };
+const kap = k => JSON.parse(localStorage.getItem(YER + k) || '{}');
+const yukle = k => yerel[k](Object.entries(kap(k)).map(([_id, v]) => ({ ...v, _id })));
+db = { doc: yol => {
+  const [k, id] = yol.split('/');
+  const degis = async is => { const t = kap(k); is(t); localStorage.setItem(YER + k, JSON.stringify(t)); yukle(k); ciz(); };
+  return { set: v => degis(t => { t[id] = v; }), update: v => degis(t => { t[id] = { ...t[id], ...v }; }), delete: () => degis(t => { delete t[id]; }) };
+} };
+addEventListener('storage', ev => { const k = (ev.key || '').slice(YER.length); if (yerel[k]) { yukle(k); ciz(); } });
+
+// Denemeler: GitHub'daki güncelleme veri.json dosyasını yeniler
+(async () => {
+  const kontrolEt = async () => {
+    const r = await fetch('veri.json', { cache: 'no-cache' });
+    if (r.status === 404) { $('yukle').textContent = 'Henüz veri yok. GitHub’daki ilk güncelleme bitince denemeler burada görünecek.'; return; }
+    if (!r.ok) throw new Error(r.status);
+    const v = await r.json(), ilk = !hazir;
+    if (!ilk && +durum === +new Date(v.kontrol)) return;
+    durum = new Date(v.kontrol); D = v.denemeler.filter(e => e.date && e.subjects).sort((x, y) => x.date.localeCompare(y.date)); hazir = true; ciz();
+  };
+  Object.keys(yerel).forEach(yukle);
+  const sahip = location.hostname.match(/^([\w-]+)\.github\.io$/), depo = location.pathname.split('/')[1];
+  if (sahip && depo) { $('simdi').href = `https://github.com/${sahip[1]}/${depo}/actions/workflows/guncelle.yml`; $('simdi').hidden = false; }
+  const dene = () => kontrolEt().catch(() => { if (!hazir) $('yukle').textContent = 'Kayıtlara ulaşılamadı. Bağlantını kontrol edip sayfayı yenile.'; });
+  dene(); setInterval(dene, 6e5); document.addEventListener('visibilitychange', () => { if (!document.hidden) dene(); });
+})();
+}
+</script>
+</body></html>
