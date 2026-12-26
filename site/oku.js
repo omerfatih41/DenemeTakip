@@ -1,28 +1,30 @@
 // "XYS'den güncelle" yer imi bu dosyayı, kullanıcının açık XYS oturumunda çalıştırır.
-// Sitede olmayan denemeleri okur ve açılan site sekmesine gönderir. XYS'de hiçbir şeyi değiştirmez.
-const SITE = new URL(import.meta.url).origin;
-const sekme = window.__denemeTakip;
-const bekle = ms => new Promise(r => setTimeout(r, ms));
+// Sitede olmayan denemeleri okur ve siteye adresin # kısmında taşır; bu kısım sunuculara gönderilmez.
+// XYS'de hiçbir şeyi değiştirmez.
+const SITE = new URL('./', import.meta.url).href;
 const temiz = s => s.replace(/\s+/g, ' ').trim();
 const konuAdi = s => temiz(s).replace(/\s*▶ Çözüm\s*$/, '').replace(/^\d+(\.\d+)+\.?\s*/, '').replace(/\u0307/g, '').trim();
-const yolla = m => sekme.postMessage({ denemeTakip: 1, ...m }, SITE);
+
+const kutu = document.createElement('div');
+kutu.style.cssText = 'position:fixed;inset:auto 12px 24px;z-index:2147483647;margin:auto;max-width:440px;padding:18px;border-radius:14px;background:#2a1a21;color:#fff;font:600 17px/1.4 system-ui,sans-serif;box-shadow:0 8px 30px #0006';
+kutu.setAttribute('role', 'status');
+function yaz(metin, baglanti) {
+  kutu.textContent = metin;
+  if (!baglanti) return;
+  const a = document.createElement('a');
+  a.href = SITE; a.textContent = 'Siteyi aç';
+  a.style.cssText = 'display:block;margin-top:12px;padding:12px;border-radius:10px;background:#fff;color:#2a1a21;text-align:center;text-decoration:none';
+  const k = document.createElement('button');
+  k.textContent = 'Kapat'; k.onclick = () => kutu.remove();
+  k.style.cssText = 'display:block;width:100%;margin-top:8px;padding:12px;border:0;background:none;color:#fff;font:inherit';
+  kutu.append(a, k);
+}
 
 async function json(yol) {
   const r = await fetch(yol);
-  if (r.status === 401) throw new Error('XYS oturumun kapalı. Giriş yapıp yer imine yeniden bas.');
-  if (!r.ok) throw new Error(`XYS ${r.status} yanıtı verdi. Biraz sonra yeniden dene.`);
+  if (r.status === 401) throw new Error('XYS oturumun kapalı. Giriş yapıp yeniden dene.');
+  if (!r.ok) throw new Error(`Sunucu ${r.status} yanıtı verdi. Biraz sonra yeniden dene.`);
   return r.json();
-}
-
-// Site sekmesi açılınca kayıtlı denemelerin kimliklerini bildirir.
-async function kayitlilar() {
-  let ids = null;
-  const al = ev => { if (ev.origin === SITE && ev.source === sekme && ev.data?.denemeTakip && Array.isArray(ev.data.kayitli)) ids = ev.data.kayitli; };
-  addEventListener('message', al);
-  for (let i = 0; i < 60 && !ids; i++) { yolla({ is: 'selam' }); await bekle(500); }
-  removeEventListener('message', al);
-  if (!ids) throw new Error('Site açılmadı. Yer imine yeniden bas.');
-  return ids;
 }
 
 async function deneme(x) {
@@ -48,21 +50,30 @@ async function deneme(x) {
   };
 }
 
+async function paketle(veri) {
+  const akis = new Blob([JSON.stringify(veri)]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+  let s = '';
+  for (const b of new Uint8Array(await new Response(akis).arrayBuffer())) s += String.fromCharCode(b);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
 if (!/(^|\.)xysinav\.com$/.test(location.hostname)) alert('Bu yer imi XYS sayfasında çalışır. Önce xysinav.com adresini aç.');
-else if (!sekme) alert('Tarayıcı site sekmesini açmayı engelledi. Bu site için açılır pencerelere izin verip yeniden dene.');
 else {
+  document.body.append(kutu);
   try {
-    const kayitli = await kayitlilar();
-    yolla({ is: 'bilgi', metin: 'XYS okunuyor…' });
-    const { results } = await json('/api/v1/exams/me/results/progress');
-    const yeni = results.map(r => r.result).filter(x => !kayitli.includes(x.id.slice(0, 8)));
-    const denemeler = [];
-    for (const x of yeni) {
-      yolla({ is: 'bilgi', metin: `Yeni deneme okunuyor: ${denemeler.length + 1} / ${yeni.length}` });
-      denemeler.push(await deneme(x));
+    yaz('Denemelerin okunuyor…');
+    const [{ denemeler: kayitli }, { results }] = await Promise.all([json(SITE + 'veri.json?' + Date.now()), json('/api/v1/exams/me/results/progress')]);
+    const yeni = results.map(r => r.result).filter(x => !kayitli.some(e => e._id === x.id.slice(0, 8)));
+    if (!yeni.length) yaz('Yeni deneme yok, site güncel.', true);
+    else {
+      const denemeler = [];
+      for (const x of yeni) {
+        yaz(`Yeni deneme okunuyor: ${denemeler.length + 1} / ${yeni.length}`);
+        denemeler.push(await deneme(x));
+      }
+      location.href = SITE + '#ekle=' + await paketle(denemeler);
     }
-    yolla({ is: 'denemeler', denemeler });
   } catch (e) {
-    yolla({ is: 'bilgi', metin: e.message });
+    yaz(e.message, true);
   }
 }
