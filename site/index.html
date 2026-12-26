@@ -63,7 +63,14 @@ details summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
     <div class="key"><span><i class="d"></i>doğru</span><span><i class="y"></i>yanlış</span><span><i></i>boş</span><span class="muted">TYT matematik, soldan sağa 1. sorudan 40. soruya, sağda net</span></div>
     <div class="figs" id="figs"></div></div>
   <div class="band"><h2>Önce bunlara çalış</h2><p class="muted small" style="margin-top:8px">Tüm denemelerde en çok yanlış yapılan konu en üstte. Kutular konunun çıktığı denemeler: tarih, doğru/yanlış/boş.</p><ul class="is" id="ilk"></ul><p style="margin-top:14px"><a href="#calisilacak" style="color:var(--red);font-weight:700">Bütün listeyi aç</a></p>
-    <p class="muted small" style="margin-top:28px"><span id="aktarim"></span> <a id="simdi" target="_blank" rel="noopener" style="color:var(--red);font-weight:700" hidden>Analizi şimdi güncelle</a></p><p class="muted small">Çalıştım işaretleri, eklediğin konular ve süreler yalnız bu cihazda saklanır.</p></div>
+    <p class="muted small" style="margin-top:28px"><span id="aktarim"></span></p>
+    <details style="margin-top:12px"><summary>Yeni denemeleri ekle</summary>
+      <p>Bu siteye bir kez "XYS'den güncelle" yer imi eklersin. Sonra XYS'ye girip yer imine basman yeterli: yeni denemeler okunur, bütün analiz yenilenir.</p>
+      <p style="margin-top:14px"><b>Bilgisayarda:</b> düğmeyi yer imleri çubuğuna sürükle. Çubuk kapalıysa Ctrl+Shift+B ile açılır.</p>
+      <p style="margin-top:10px"><a id="yerimi" style="display:inline-block;padding:10px 16px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none">XYS'den güncelle</a></p>
+      <p style="margin-top:14px"><b>Telefonda:</b> kodu kopyala, herhangi bir sayfayı yer imlerine ekle, sonra o yer imini düzenleyip adresin yerine kodu yapıştır.</p>
+      <p style="margin-top:10px"><button id="kopyala" type="button">Kodu kopyala</button></p></details>
+    <p class="muted small" style="margin-top:12px">Yer imiyle eklenen denemeler, çalıştım işaretleri, eklediğin konular ve süreler yalnız bu cihazda saklanır.</p></div>
 </section>
 <section id="s-calisilacak" hidden><div class="band">
   <h2>Çalışılacak konular</h2>
@@ -362,7 +369,7 @@ function ciz() {
     $('bant').innerHTML = bant.map(b => cubuk(b.ad, b)).join('');
   }
   $('ilk').innerHTML = hepsi.slice(0, 5).map(k => satir(k)).join('') || bosyazi('Açık konu yok.');
-  $('aktarim').textContent = durum ? `Son kontrol: ${durum.toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}. ${D.length} deneme kayıtlı.${Date.now() - durum > 2 * 864e5 ? ' İki gündür güncellenmedi, GitHub’da hata olabilir.' : ''}` : '';
+  $('aktarim').textContent = durum ? `Son güncelleme: ${durum.toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}. ${D.length} deneme kayıtlı.` : '';
 
   // Çalışılacaklar
   const fd = $('fders').value, fe = $('fdurum').value;
@@ -479,21 +486,42 @@ db = { doc: yol => {
 } };
 addEventListener('storage', ev => { const k = (ev.key || '').slice(YER.length); if (yerel[k]) { yukle(k); ciz(); } });
 
-// Denemeler: GitHub'daki güncelleme veri.json dosyasını yeniler
+// Denemeler: depodaki veri.json ile yer iminin bu cihaza eklediği denemeler birleşir
 (async () => {
-  const kontrolEt = async () => {
-    const r = await fetch('veri.json', { cache: 'no-cache' });
-    if (r.status === 404) { $('yukle').textContent = 'Henüz veri yok. GitHub’daki ilk güncelleme bitince denemeler burada görünecek.'; return; }
-    if (!r.ok) throw new Error(r.status);
-    const v = await r.json(), ilk = !hazir;
-    if (!ilk && +durum === +new Date(v.kontrol)) return;
-    durum = new Date(v.kontrol); D = v.denemeler.filter(e => e.date && e.subjects).sort((x, y) => x.date.localeCompare(y.date)); hazir = true; ciz();
+  let depo = { kontrol: 0, denemeler: [] };
+  const ek = () => { try { return JSON.parse(localStorage.getItem(YER + 'denemeler')) || { kontrol: 0, denemeler: [] }; } catch (e) { return { kontrol: 0, denemeler: [] }; } };
+  const birlestir = () => {
+    const y = ek(), var_ = new Set(depo.denemeler.map(e => e._id));
+    D = [...depo.denemeler, ...y.denemeler.filter(e => !var_.has(e._id))].sort((a, b) => a.date.localeCompare(b.date));
+    durum = new Date(Math.max(+new Date(depo.kontrol), +new Date(y.kontrol))); hazir = true; ciz();
   };
+  const getir = async () => { const r = await fetch('veri.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); depo = await r.json(); birlestir(); };
+  // Gelen deneme, biçimi ve neti tutuyorsa kabul edilir
+  const uygun = e => {
+    if (!e || !/^[0-9a-f]{8}$/.test(e._id) || !/^\d{4}-\d\d-\d\d$/.test(e.date) || !['TYT', 'AYT'].includes(e.type) || typeof e.name !== 'string' || typeof e.net !== 'number') return false;
+    const S = Object.entries(e.subjects || {});
+    return S.length > 0 && S.every(([d, s]) => KURAL[d] && /^[+\-0]+$/.test(s.r) && Array.isArray(s.t) && s.t.length === s.r.length && s.t.every(t => typeof t === 'string'))
+      && (e.type === 'AYT' || !!e.subjects.Matematik) && Math.abs(S.reduce((a, [, s]) => a + net(say(s.r)), 0) - e.net) < .01;
+  };
+  addEventListener('message', ev => {
+    if (!['https://www.xysinav.com', 'https://xysinav.com'].includes(ev.origin) || !ev.data || !ev.data.denemeTakip || !hazir) return;
+    const m = ev.data;
+    if (m.is === 'selam') ev.source.postMessage({ denemeTakip: 1, kayitli: D.map(e => e._id) }, ev.origin);
+    else if (m.is === 'bilgi') bildir(String(m.metin));
+    else if (m.is === 'denemeler' && Array.isArray(m.denemeler)) {
+      const iyi = m.denemeler.filter(uygun), kotu = m.denemeler.length - iyi.length, y = ek(), yeni = new Set(iyi.map(e => e._id));
+      try { localStorage.setItem(YER + 'denemeler', JSON.stringify({ kontrol: new Date().toISOString(), denemeler: [...y.denemeler.filter(e => !yeni.has(e._id)), ...iyi] })); } catch (e) { bildir('Denemeler bu cihaza kaydedilemedi.'); return; }
+      birlestir();
+      bildir((iyi.length ? `${iyi.length} yeni deneme eklendi.` : 'Yeni deneme yok.') + (kotu ? ` ${kotu} deneme okunamadığı için alınmadı.` : ''));
+    }
+  });
   Object.keys(yerel).forEach(yukle);
-  const sahip = location.hostname.match(/^([\w-]+)\.github\.io$/), depo = location.pathname.split('/')[1];
-  if (sahip && depo) { $('simdi').href = `https://github.com/${sahip[1]}/${depo}/actions/workflows/guncelle.yml`; $('simdi').hidden = false; }
-  const dene = () => kontrolEt().catch(() => { if (!hazir) $('yukle').textContent = 'Kayıtlara ulaşılamadı. Bağlantını kontrol edip sayfayı yenile.'; });
-  dene(); setInterval(dene, 6e5); document.addEventListener('visibilitychange', () => { if (!document.hidden) dene(); });
+  const kok = new URL('./', location.href.split('#')[0]).href;
+  const kod = `javascript:(()=>{window.__denemeTakip=open('${kok}#ozet','denemetakip');import('${kok}oku.js?'+Date.now())})()`;
+  $('yerimi').href = kod; $('yerimi').onclick = ev => { ev.preventDefault(); bildir('Düğmeye burada basma, yer imleri çubuğuna sürükle.'); };
+  $('kopyala').onclick = async () => { try { await navigator.clipboard.writeText(kod); bildir('Kod kopyalandı.'); } catch (e) { bildir('Kopyalanamadı.'); } };
+  addEventListener('storage', ev => { if (ev.key === YER + 'denemeler') birlestir(); });
+  getir().catch(() => { if (ek().denemeler.length) birlestir(); else $('yukle').textContent = 'Kayıtlara ulaşılamadı. Bağlantını kontrol edip sayfayı yenile.'; });
 })();
 }
 </script>

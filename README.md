@@ -1,20 +1,11 @@
 # Deneme konu takibi
 
-XYS'deki deneme sonuçlarını günde üç kez okuyup konu analizini GitHub Pages'te gösterir. Sonuçlar `site/veri.json` içinde herkese açık durur; isim, TC numarası ve giriş bilgisi yer almaz.
+XYS deneme sonuçlarından konu eksiklerini, matematik boşlarını ve hızlı net kazandıracak konuları gösteren site: https://omerfatih41.github.io/DenemeTakip/
 
-## Kurulum
+- `site/index.html`: site ve analiz.
+- `site/oku.js`: "XYS'den güncelle" yer iminin çalıştırdığı okuyucu. Kullanıcının kendi XYS oturumunda yalnız okur.
+- `site/veri.json`: kayıtlı denemeler. Herkese açıktır; isim, TC numarası ve giriş bilgisi içermez.
 
-1. **Settings → Secrets and variables → Actions → New repository secret** ile iki gizli değişken ekle:
-   - `XYS_KULLANICI`: XYS'ye girerken yazdığın kullanıcı bilgisi
-   - `XYS_SIFRE`: XYS şifren
-2. **Settings → Pages → Source** ayarını **GitHub Actions** yap.
-3. **Actions → Analizi güncelle → Run workflow** ile ilk güncellemeyi başlat.
+XYS'nin güvenlik duvarı GitHub'dan gelen istekleri engellediği için güncelleme yer imiyle yapılır. Yer imiyle eklenen denemeler yalnız o cihazda saklanır.
 
-Bu bilgileri dosyalara, commit mesajlarına veya issue'lara yazma.
-
-## Bilmekte yarar var
-
-- Hemen güncellemek için aynı **Run workflow** düğmesini kullan.
-- Güncelleme başarısız olursa nedeni Actions sayfasında yazar.
-- Çalıştım işaretleri, eklenen konular ve süreler yalnız kullanılan cihazda saklanır.
-- "Hızlı net kazanma" listesi kendiliğinden güncellenmez.
+`site/` değişince **Siteyi yayınla** iş akışı siteyi yeniler. Bunun için **Settings → Pages → Source** ayarı **GitHub Actions** olmalı.
