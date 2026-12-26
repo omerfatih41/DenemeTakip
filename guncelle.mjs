@@ -16,7 +16,12 @@ const cerez = new Map();
 async function istek(yol, secenek = {}) {
   const r = await fetch(ADRES + yol, {
     ...secenek, redirect: 'manual', signal: AbortSignal.timeout(60000),
-    headers: { 'User-Agent': 'deneme-takip/1.0', Accept: 'application/json', Origin: ADRES, Cookie: [...cerez].map(c => c.join('=')).join('; '), ...secenek.headers },
+    headers: {
+      'User-Agent': 'deneme-takip/1.0', Accept: 'application/json',
+      ...(cerez.size ? { Cookie: [...cerez].map(c => c.join('=')).join('; ') } : {}),
+      ...(secenek.method ? { Origin: ADRES } : {}),
+      ...secenek.headers,
+    },
   });
   for (const c of r.headers.getSetCookie()) {
     const [ad, ...deger] = c.split(';')[0].split('=');
@@ -26,7 +31,12 @@ async function istek(yol, secenek = {}) {
 }
 async function oku(yol) {
   const r = await istek(yol);
-  if (r.headers.get('cf-mitigated')) throw new Hata('XYS\'nin güvenlik duvarı (Cloudflare) GitHub\'dan gelen isteği durdurdu.');
+  if (r.status === 403) {
+    // Cloudflare engeli HTML sayfasıyla, XYS'nin kendi reddi JSON ile gelir.
+    const kod = (await r.text()).match(/error code:? ?(\d{4})|cf-error-details|Just a moment|you have been blocked/i);
+    if (kod || r.headers.get('cf-mitigated')) throw new Hata(`XYS'nin güvenlik duvarı (Cloudflare) GitHub'dan gelen isteği durdurdu (${r.headers.get('cf-mitigated') || kod[1] || kod[0]}).`);
+    throw new Hata(`XYS isteği reddetti (403, ${r.headers.get('server')}, ${r.headers.get('content-type')}).`);
+  }
   if (!r.ok) throw new Hata(`XYS ${r.status} yanıtı verdi: ${yol.replace(/[0-9a-f-]{36}/, '…')}`);
   return r.json();
 }
