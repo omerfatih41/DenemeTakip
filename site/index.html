@@ -37,8 +37,10 @@ button{cursor:pointer;font-weight:600}button.ana{background:var(--ink);color:var
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.row label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .is{list-style:none;margin:18px 0 0;padding:0}
 .is li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:16px 0;border-top:1px solid var(--line);align-items:center}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:12px;border:1.5px solid var(--red);color:var(--red);margin-right:6px}
-.tag.dol{background:var(--red);color:var(--on)}.tag.gri{border-color:var(--line);color:var(--soft)}
+.uyari{display:flex;gap:7px;align-items:center;width:fit-content;max-width:100%;margin-top:6px;font-size:15px;line-height:1.3;font-weight:600;color:var(--red)}.uyari svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.uyari.agir{background:var(--form);color:var(--ink);padding:8px 12px 8px 10px;border-radius:8px}.uyari.agir svg{width:24px;height:24px;color:var(--red)}.uyari.agir b{color:var(--red)}
+.uyari.sakin{color:var(--soft)}
+.renk{margin-top:16px;font-size:15px}.renk .seri{gap:8px 18px;align-items:center;margin:0}.renk .seri>div{display:flex;gap:7px;align-items:center}
 .seri{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .seri span{font-size:13px;padding:1px 7px;border-radius:10px;border:1.5px solid var(--line);font-variant-numeric:tabular-nums}
 .seri .y{background:var(--red);border-color:var(--red);color:var(--on)}.seri .d{background:var(--lead);border-color:var(--lead);color:var(--on)}
@@ -73,7 +75,7 @@ nav svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;strok
 .or{grid-template-columns:42px repeat(40,minmax(0,1fr)) 38px;gap:1px;margin:0 -6px;padding:4px 6px;font-size:13px}.or i{border-width:1px}.or.sec{outline-offset:-1px}
 .key{gap:6px 14px}.figs{grid-template-columns:1fr 1fr;gap:18px 14px}.figs b{font-size:34px}
 .is li{align-items:start;gap:8px 12px}.is li:has(.act select),#bekleyen li{grid-template-columns:minmax(0,1fr)}.is li:has(.act select) .act,#bekleyen .act{justify-content:start}
-.seri{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:calc(100vw - 32px);padding-bottom:2px}.seri span{flex:none;padding:3px 9px}
+.is .seri{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:calc(100vw - 32px);padding-bottom:2px}.seri span{flex:none;padding:3px 9px}
 #s-calisilacak .row label,#s-konular .row label,#s-denemeler .row label,#ekle .row label{flex:1 1 130px}#s-matematik .row label:first-child{flex:1 1 100%}select,.row input{width:100%!important}
 #ekle .ana,#hkaydet .ana{flex:1 1 100%}
 #hbasla,#hsonra{flex:1 1 60%;min-height:60px;font-size:18px}#hbitir{min-height:60px}#hbasla:disabled,#hsonra:disabled,#hbitir:disabled{display:none}#hsonra{background:var(--ink);color:var(--bg)}
@@ -92,7 +94,7 @@ nav svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;strok
     <div class="buyuk"><div class="sec"><button type="button" id="bonce" aria-label="Önceki deneme">‹</button><p id="bad" aria-live="polite"></p><button type="button" id="bsonra" aria-label="Sonraki deneme">›</button></div><ol id="bsoru"></ol></div>
     <div class="key"><span><i class="d"></i>doğru</span><span><i class="y"></i>yanlış</span><span><i></i>boş</span><span class="muted">TYT matematik, 1–40. sorular, sağda net. Bir denemeye dokununca aşağıda büyük açılır.</span></div>
     <div class="figs" id="figs"></div></div>
-  <div class="band"><h2>Önce bunlara çalış</h2><p class="muted small" style="margin-top:8px">Tüm denemelerde en çok yanlış yapılan konu en üstte. Kutular konunun çıktığı denemeler, en yenisi başta: tarih, doğru/yanlış/boş.</p><ul class="is" id="ilk"></ul><p style="margin-top:14px"><a href="#calisilacak" style="color:var(--red);font-weight:700">Bütün listeyi aç</a></p>
+  <div class="band"><h2>Önce bunlara çalış</h2><p class="muted small" style="margin-top:8px">Tüm denemelerde en çok yanlış yapılan konu en üstte.</p><div class="renk"><div class="seri"><div><span class="y">yanlış</span>en az bir yanlış var</div><div><span class="d">doğru</span>hepsi doğru</div><div><span>boş</span>yanlış yok, boş var</div></div><p class="muted small" style="margin-top:10px">Her kutu bir deneme, en yenisi başta. Sayılar doğru/yanlış/boş sırasında: 13/1/5, 13 doğru, 1 yanlış ve 5 boş demek.</p></div><ul class="is" id="ilk"></ul><p style="margin-top:14px"><a href="#calisilacak" style="color:var(--red);font-weight:700">Bütün listeyi aç</a></p>
     <p class="muted small" style="margin-top:28px"><span id="aktarim"></span></p>
     <div id="ekle-kutu" style="margin-top:28px"><h2>Yeni deneme ekle</h2>
       <p style="margin-top:8px">Kurulum bir kez yapılır. Sonra XYS'yi açıp yer imini çalıştırman yeterli.</p>
@@ -108,8 +110,9 @@ nav svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;strok
 <section id="s-calisilacak" hidden><div class="band">
   <h2>Çalışılacak konular</h2>
   <p style="margin-top:10px">Tüm denemelerde en çok yanlış yapılan konu en üstte.</p>
-  <details><summary>Etiketler ne anlama geliyor?</summary><p><b>Konu eksiği:</b> çıktığı 2 denemede art arda, cevapladığın soruların en az üçte biri yanlış.</p><p style="margin-top:8px"><b>Ağır eksik:</b> çıktığı 3 denemede art arda en az bir yanlış.</p><p style="margin-top:8px">İkisi de art arda 2 iyi denemeyle kendiliğinden kapanır. Bu konularda önce konu tekrarı yap, ardından 20 soru çöz ve denemelerdeki yanlışları yeniden çöz.</p><p style="margin-top:8px">Kutular konunun çıktığı denemeler, en yenisi başta: tarih, doğru/yanlış/boş.</p></details>
+  <details><summary>Etiketler ne anlama geliyor?</summary><p><b>Konu eksiği:</b> çıktığı 2 denemede art arda, cevapladığın soruların en az üçte biri yanlış.</p><p style="margin-top:8px"><b>Ağır eksik:</b> çıktığı 3 denemede art arda en az bir yanlış.</p><p style="margin-top:8px">İkisi de art arda 2 iyi denemeyle kendiliğinden kapanır. Bu konularda önce konu tekrarı yap, ardından 20 soru çöz ve denemelerdeki yanlışları yeniden çöz.</p></details>
   <div class="row" style="margin-top:18px"><label for="fders">Ders<select id="fders"><option value="">Tüm dersler</option></select></label><label for="fdurum">Etiket<select id="fdurum"><option value="">Hepsi</option><option value="agir">Ağır eksik</option><option value="eksik">Konu eksiği</option><option value="bos">Boş kalıyor</option><option value="elle">Elle eklenen</option></select></label></div>
+  <div class="renk"><div class="seri"><div><span class="y">yanlış</span>en az bir yanlış var</div><div><span class="d">doğru</span>hepsi doğru</div><div><span>boş</span>yanlış yok, boş var</div></div><p class="muted small" style="margin-top:10px">Her kutu bir deneme, en yenisi başta. Sayılar doğru/yanlış/boş sırasında: 13/1/5, 13 doğru, 1 yanlış ve 5 boş demek.</p></div>
   <ul class="is" id="liste"></ul>
   <h3 style="margin-top:36px">Çalışıldı, denemede sınanacak</h3><ul class="is" id="bekleyen"></ul>
   <details style="margin-top:24px"><summary id="izlebas">İzlemede</summary><p class="muted small">Konunun son çıktığı denemede cevapların en az üçte biri yanlış. Bir kez daha olursa eksik listesine geçer.</p><ul class="is" id="izle"></ul></details>
@@ -145,7 +148,7 @@ nav svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;strok
     <div class="scroll"><table><thead><tr><th>Deneme</th><th>Tarih</th><th>D</th><th>Y</th><th>B</th><th>Net</th></tr></thead><tbody id="dtab"></tbody></table></div></div>
   <div class="band form"><h2>Ders dağılımı</h2><div class="row" style="margin-top:14px"><label for="dsec">Deneme<select id="dsec"></select></label></div><div class="scroll"><table><thead><tr><th>Ders</th><th>D</th><th>Y</th><th>B</th><th>Net</th></tr></thead><tbody id="ders"></tbody></table></div><h3 style="margin-top:28px">Bu denemenin yanlışları ve boşları</h3><div id="yanlis" style="margin-top:10px"></div></div>
 </section>
-<section id="s-konular" hidden><div class="band"><h2>Konu analizi</h2><p style="margin-top:8px">Her kutu konunun çıktığı bir deneme, en yenisi başta: doğru/yanlış/boş. Yayınların farklı adlandırdığı konular ana konuda birleştirildi.</p><div class="row" style="margin-top:16px"><label for="kders">Ders<select id="kders"></select></label><label for="kara">Konu ara<input id="kara" type="search" autocomplete="off"></label></div><ul class="is" id="klist"></ul></div></section>
+<section id="s-konular" hidden><div class="band"><h2>Konu analizi</h2><p style="margin-top:8px">Yayınların farklı adlandırdığı konular ana konuda birleştirildi.</p><div class="renk"><div class="seri"><div><span class="y">yanlış</span>en az bir yanlış var</div><div><span class="d">doğru</span>hepsi doğru</div><div><span>boş</span>yanlış yok, boş var</div></div><p class="muted small" style="margin-top:10px">Her kutu bir deneme, en yenisi başta. Sayılar doğru/yanlış/boş sırasında: 13/1/5, 13 doğru, 1 yanlış ve 5 boş demek.</p></div><div class="row" style="margin-top:16px"><label for="kders">Ders<select id="kders"></select></label><label for="kara">Konu ara<input id="kara" type="search" autocomplete="off"></label></div><ul class="is" id="klist"></ul></div></section>
 </main>
 <div id="bildir" role="status" hidden><span></span><button>Geri al</button></div>
 <script>
@@ -357,12 +360,17 @@ let secili = null, MT = [], db = null, D = [], cal = {}, elle = [], sure = {}, h
 
 const kutu = k => `<div class="seri">${[...k.g].reverse().map(g => `<span class="${g.y ? 'y' : g.d && !g.b ? 'd' : ''}" title="${h(g.e.name)}">${h(gun(g.e.date))} · ${g.d}/${g.y}/${g.b}</span>`).join('')}</div>`;
 const calId = k => slug(k.id);
+const IKON = {
+  dikkat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L22 20.5H2z"/><path d="M12 10v5M12 17.8v.1"/></svg>',
+  bos: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3.5 3.5"/></svg>',
+  goz: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg>',
+};
 function etiket(k) {
-  if (k.elle) return '<span class="tag gri">Elle eklendi</span>';
-  if (k.agir) return `<span class="tag dol">Ağır eksik</span><span class="tag">art arda ${k.agir} denemede yanlış</span>`;
-  if (k.durum === 'eksik') return `<span class="tag dol">Konu eksiği</span>${k.seri >= 2 ? `<span class="tag">${k.seri} denemedir yanlış</span>` : ''}`;
-  if (k.durum === 'bos') return `<span class="tag">${k.bosSeri} denemedir boş</span>`;
-  return '<span class="tag gri">İzlemede</span>';
+  if (k.elle) return '<p class="uyari sakin">Elle eklendi</p>';
+  if (k.agir) return `<p class="uyari agir">${IKON.dikkat}<span><b>Ağır eksik.</b> Art arda ${k.agir} denemede yanlış yapıldı.</span></p>`;
+  if (k.durum === 'eksik') return `<p class="uyari">${IKON.dikkat}<span>Konu eksiği${k.seri >= 2 ? `, ${k.seri} denemedir yanlış` : ''}</span></p>`;
+  if (k.durum === 'bos') return `<p class="uyari sakin">${IKON.bos}<span>${k.bosSeri} denemedir boş kalıyor</span></p>`;
+  return `<p class="uyari sakin">${IKON.goz}<span>İzlemede</span></p>`;
 }
 function oneri(k) {
   if (k.elle) return '';
@@ -372,7 +380,7 @@ function oneri(k) {
 }
 function satir(k, eylem = true) {
   const s = (cal[k.id] || {}).sebep || '';
-  return `<li><div>${etiket(k)}<h3 style="margin-top:6px">${h(k.ad)}</h3><p class="muted small">${h(k.ders)}${k.elle ? '' : ` · toplam ${k.d} doğru, ${k.y} yanlış, ${k.b} boş`}</p>${eylem ? `<p class="small${k.durum === 'eksik' ? ' genel' : ''}">${oneri(k)}</p>` : ''}${k.elle ? '' : kutu(k)}</div>${eylem ? `<div class="act">${!k.elle && k.durum === 'bos' ? `<select data-sebep="${h(k.id)}" aria-label="${h(k.ad)} neden boş"><option value="">Neden boş?</option><option value="sure"${s === 'sure' ? ' selected' : ''}>Süre yetmedi</option><option value="bilgi"${s === 'bilgi' ? ' selected' : ''}>Konuyu bilmiyorum</option></select>` : ''}<button data-calistim="${h(k.id)}">Çalıştım</button></div>` : ''}</li>`;
+  return `<li><div><h3>${h(k.ad)}</h3><p class="muted small">${h(k.ders)}${k.elle ? '' : ` · toplam ${k.d} doğru, ${k.y} yanlış, ${k.b} boş`}</p>${etiket(k)}${eylem ? `<p class="small${k.durum === 'eksik' ? ' genel' : ''}">${oneri(k)}</p>` : ''}${k.elle ? '' : kutu(k)}</div>${eylem ? `<div class="act">${!k.elle && k.durum === 'bos' ? `<select data-sebep="${h(k.id)}" aria-label="${h(k.ad)} neden boş"><option value="">Neden boş?</option><option value="sure"${s === 'sure' ? ' selected' : ''}>Süre yetmedi</option><option value="bilgi"${s === 'bilgi' ? ' selected' : ''}>Konuyu bilmiyorum</option></select>` : ''}<button data-calistim="${h(k.id)}">Çalıştım</button></div>` : ''}</li>`;
 }
 const bosyazi = t => `<li><p class="muted">${t}</p></li>`;
 
@@ -450,7 +458,7 @@ const topla = e => Object.values(e.subjects).reduce((a, s) => { const c = say(s.
 const cubuk = (ad, c) => { const n = c.d + c.y + c.b || 1; return `<div class="bar"><span>${h(ad)}</span><div><u style="width:${100 * c.d / n}%"></u><s style="width:${100 * c.y / n}%"></s></div><span>${c.d} D, ${c.y} Y, <b>${c.b} B</b></span></div>`; };
 function konuCiz() {
   const a = buyuk($('kara').value.trim()), d = $('kders').value;
-  $('klist').innerHTML = K.filter(k => a ? buyuk(k.ad).includes(a) || k.g.some(g => g.q.some(q => buyuk(q[1]).includes(a))) : k.ders === d).sort((x, y) => y.y - x.y || y.b - x.b).map(k => { const n = k.d + k.y + k.b; return `<li><div>${k.durum !== 'iyi' ? etiket(k) : ''}<h3 style="margin-top:4px">${h(k.ad)}</h3><p class="muted small">${h(k.ders)} · ${n} soru</p>${kutu(k)}</div><b>%${f(100 * k.d / n, 0)} doğru</b></li>`; }).join('') || bosyazi('Eşleşen konu yok.');
+  $('klist').innerHTML = K.filter(k => a ? buyuk(k.ad).includes(a) || k.g.some(g => g.q.some(q => buyuk(q[1]).includes(a))) : k.ders === d).sort((x, y) => y.y - x.y || y.b - x.b).map(k => { const n = k.d + k.y + k.b; return `<li><div><h3>${h(k.ad)}</h3><p class="muted small">${h(k.ders)} · ${n} soru</p>${k.durum !== 'iyi' ? etiket(k) : ''}${kutu(k)}</div><b>%${f(100 * k.d / n, 0)} doğru</b></li>`; }).join('') || bosyazi('Eşleşen konu yok.');
 }
 let son = [];
 function grafik(L) {
